@@ -1,0 +1,32 @@
+{
+  "manifest_version": "0.3",
+  "name": "rhino-claude",
+  "display_name": "Rhino 7",
+  "version": "0.1.0",
+  "description": "Trabaja con el modelo abierto en Rhino 7: ver, medir y cambiar piezas hablando con Claude.",
+  "long_description": "Necesita Rhino 7 abierto con el plugin RhinoClaude cargado. Cada cambio queda como un solo paso de deshacer (Ctrl+Z) y antes se guarda una copia de seguridad en Documentos\\RhinoClaude\\copias.",
+  "author": { "name": "rhino-claude" },
+  "server": {
+    "type": "binary",
+    "entry_point": "server/rhino-claude-mcp.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/rhino-claude-mcp.exe",
+      "args": [],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "rhino_status", "description": "Comprueba que Rhino 7 está abierto y qué documento tiene." },
+    { "name": "rhino_document", "description": "Capas, unidades y número de objetos del modelo." },
+    { "name": "rhino_list_objects", "description": "Busca piezas por capa, tipo o nombre." },
+    { "name": "rhino_selection", "description": "Lo que está seleccionado ahora en Rhino." },
+    { "name": "rhino_capture", "description": "Imagen de una vista de Rhino." },
+    { "name": "rhino_run_script", "description": "Hace un cambio en el modelo (un solo paso de deshacer)." },
+    { "name": "rhino_undo", "description": "Deshace los últimos cambios." }
+  ],
+  "compatibility": {
+    "platforms": ["win32"]
+  },
+  "keywords": ["rhino", "cad", "3d", "nurbs"],
+  "license": "Propietaria"
+}

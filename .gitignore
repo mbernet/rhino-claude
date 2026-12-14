@@ -1,0 +1,5 @@
+server/target/
+bridge/**/bin/
+bridge/**/obj/
+dist/
+.DS_Store

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FakeRhino/FakeRhino.csproj" />
+  <Project Path="RhinoClaude.Core.Tests/RhinoClaude.Core.Tests.csproj" />
+  <Project Path="RhinoClaude.Core/RhinoClaude.Core.csproj" />
+  <Project Path="RhinoClaude/RhinoClaude.csproj" />
+</Solution>
