@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "rhino-claude",
   "display_name": "Rhino 7",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Trabaja con el modelo abierto en Rhino 7: ver, medir y cambiar piezas hablando con Claude.",
   "long_description": "Necesita Rhino 7 abierto con el plugin RhinoClaude cargado. Cada cambio queda como un solo paso de deshacer (Ctrl+Z) y antes se guarda una copia de seguridad en Documentos\\RhinoClaude\\copias.",
   "author": { "name": "rhino-claude" },

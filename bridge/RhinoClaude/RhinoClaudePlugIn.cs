@@ -26,6 +26,9 @@ namespace RhinoClaude
 
         public int Port { get; private set; }
 
+        /// <summary>Motivo del último fallo al arrancar, o null.</summary>
+        public string LastError { get; private set; }
+
         public static string TokenPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RhinoClaude", "token.txt");
 
@@ -55,11 +58,13 @@ namespace RhinoClaude
                 // no debe pisar el token del primero.
                 TokenFile.Write(TokenPath, token);
                 _server = server;
+                LastError = null;
                 RhinoApp.WriteLine("RhinoClaude: listo para Claude (puerto {0}).", Port);
                 return true;
             }
             catch (Exception e)
             {
+                LastError = e.Message;
                 RhinoApp.WriteLine("RhinoClaude: no se ha podido arrancar ({0}). ¿Hay otro Rhino abierto?", e.Message);
                 return false;
             }

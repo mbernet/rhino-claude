@@ -16,15 +16,33 @@ Se instala una sola vez. Son dos archivos:
 
 ## 1. Instalar en Rhino
 
-1. Copia `RhinoClaude.rhp` a una carpeta donde se vaya a quedar, por ejemplo
-   `Documentos\RhinoClaude`. **No lo borres después**: Rhino lo carga desde ahí.
-2. Haz clic derecho sobre el archivo → **Propiedades**. Si abajo aparece **Desbloquear**,
-   márcalo y pulsa **Aceptar**. (Windows bloquea los archivos que llegan por internet.)
-3. Abre Rhino 7 y **arrastra el archivo a la ventana de Rhino**.
-4. En la línea de comandos de Rhino debe aparecer:
-   `RhinoClaude: listo para Claude (puerto 8765).`
+Windows bloquea los plugins que llegan por internet, así que primero hay que
+desbloquearlo. Lo más seguro es hacerlo con PowerShell (no hace falta saber usarlo:
+solo copiar y pegar).
 
-A partir de ahora se carga solo cada vez que abras Rhino.
+1. Cierra Rhino.
+2. Abre la carpeta donde has descargado `RhinoClaude.rhp` (normalmente **Descargas**).
+3. Haz clic derecho en una **zona vacía** de la carpeta (no encima de un archivo) →
+   **Abrir en Terminal**.
+4. Pega estas tres líneas y pulsa **Intro**:
+
+   ```powershell
+   New-Item -ItemType Directory -Force C:\RhinoClaude | Out-Null
+   Copy-Item .\RhinoClaude.rhp C:\RhinoClaude\
+   Unblock-File C:\RhinoClaude\RhinoClaude.rhp
+   ```
+
+   Copian el plugin a la carpeta `C:\RhinoClaude` y lo desbloquean. Si no sale nada en
+   rojo, ha ido bien. (Esa carpeta no está en OneDrive a propósito: si OneDrive deja el
+   archivo "solo en la nube", Rhino no puede cargarlo.)
+5. Abre Rhino 7 y escribe `_PlugInManager` en la línea de comandos → **Intro**.
+6. Pulsa **Install…**, escribe `C:\RhinoClaude` en la barra de dirección de arriba,
+   pulsa Intro y elige `RhinoClaude.rhp`.
+7. Para comprobarlo, escribe `RhinoClaude` en la línea de comandos → **Intro**. Debe
+   salir una ventana: **"Todo bien: Claude ya puede trabajar con Rhino."**
+
+A partir de ahora se carga solo cada vez que abras Rhino. No borres la carpeta
+`C:\RhinoClaude`.
 
 ## 2. Instalar en Claude
 
@@ -60,8 +78,16 @@ A partir de ahora se carga solo cada vez que abras Rhino.
   `Documentos\RhinoClaude\copias` (como mucho una cada 5 minutos; se guardan las 10
   últimas de cada modelo).
 - **Claude dice que Rhino no está abierto**: comprueba que Rhino está abierto. Si lo
-  está, escribe `RhinoClaude` en la línea de comandos de Rhino y pulsa Intro; vuelve a
-  preguntar en Claude.
+  está, escribe `RhinoClaude` en la línea de comandos de Rhino y pulsa Intro: la ventana
+  que sale dice si la conexión funciona. Vuelve a preguntar en Claude.
+- **Rhino dice "This plug-in came from another computer and is blocked"**: no se hizo el
+  paso 1.4. Repítelo y vuelve a instalar.
+- **Rhino dice "ID already in use"**: Rhino recuerda un intento anterior. Cierra Rhino,
+  abre PowerShell, pega esta línea y vuelve a instalar (paso 1.5):
+
+  ```powershell
+  Get-ChildItem "HKCU:\Software\McNeel\Rhinoceros\7.0\Plug-ins" | Where-Object { $_.PSChildName -match '6f3a2c1e' } | Remove-Item -Recurse
+  ```
 - **Claude no tiene la herramienta de Rhino**: en Claude, **Configuración → Extensiones**,
   comprueba que **Rhino 7** está activada y reinicia Claude.
 - Claude **no puede** guardar, cerrar ni abrir archivos de Rhino: eso lo haces tú.

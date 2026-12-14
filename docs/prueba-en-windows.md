@@ -51,3 +51,16 @@ Si 1.4 falla con "no se encuentra el ejecutable": cambiar en `packaging/manifest
 | 4.3 | Con un comando de Rhino a medias (p. ej. `Move` esperando un punto), pedir algo a Claude | Anotar qué pasa (no está cubierto) |
 | 4.4 | Con un modelo grande (~70 MB): un cambio | Anotar cuánto tarda (incluye la copia de seguridad) |
 | 4.5 | Dos Rhino abiertos a la vez | El segundo avisa de que no ha podido arrancar; el primero sigue funcionando |
+
+## Resultados de la primera prueba (v0.1.0, Rhino 7.33)
+
+- 1.1: Windows bloqueó el `.rhp` y la casilla "Desbloquear" no aparecía en Propiedades
+  (archivo dentro de OneDrive). Solución: `Unblock-File` en PowerShell (ruta entre comillas).
+- Arrastrar después otra copia dio "ID already in use" y el plugin no aparecía en la lista.
+  Se instaló bien con **Install…** desde `C:\RhinoClaude`.
+- El comando `RhinoClaude` funcionaba pero su mensaje se perdía en la línea de comandos;
+  la conexión se confirmó con `Test-NetConnection 127.0.0.1 -Port 8765` → True.
+  **v0.1.1:** el comando muestra una ventana con el resultado.
+- 1.3 y 1.4: extensión instalada, Claude conecta (`${__dirname}` funciona).
+- 3.1: Claude modeló algo sencillo en Rhino. Funciona de extremo a extremo.
+- Pendiente: 2.x, 3.2–3.7 y 4.x.

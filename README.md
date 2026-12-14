@@ -17,10 +17,11 @@ Necesitas Windows 10/11, **Rhino 7** y la aplicación **Claude** para Windows
    descarga los dos archivos:
    - `RhinoClaude.rhp` (para Rhino)
    - `rhino-claude.mcpb` (para Claude)
-2. Sigue la **[guía de instalación](docs/instalacion.md)**: son unos 5 minutos.
+2. Sigue la **[guía de instalación](docs/instalacion.md)**: son unos 5 minutos. Windows
+   bloquea el plugin al descargarlo; la guía explica cómo desbloquearlo.
 
-> Estado: primera versión, aún sin probar en un Rhino 7 real. Si algo falla, la
-> [lista de comprobaciones](docs/prueba-en-windows.md) ayuda a encontrar dónde.
+> Estado: probado en Rhino 7.33 / Windows 11 (instalación, conexión y un primer modelado).
+> Si algo falla, la [lista de comprobaciones](docs/prueba-en-windows.md) ayuda a encontrar dónde.
 
 ---
 
